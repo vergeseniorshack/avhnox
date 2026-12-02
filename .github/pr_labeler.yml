@@ -1,0 +1,53 @@
+cli:
+  - changed-files:
+      - any-glob-to-any-file:
+          - client/**/*
+          - x/*/client/**/*
+nix:
+  - changed-files:
+      - any-glob-to-any-file:
+          - nix/**
+          - default.nix
+          - docker.nix
+          - flake.nix
+simulations:
+  - changed-files:
+      - any-glob-to-any-file:
+          - types/simulation/**/*
+          - x/simulation/**/*
+          - x/*/simulation/**/*
+          - simsx/**/*
+          - tools/benchmark/**/*
+chainmain:
+  - changed-files:
+      - any-glob-to-any-file:
+          - x/chainmain/**/*
+nft:
+  - changed-files:
+      - any-glob-to-any-file:
+          - x/nft/**/*
+nft-transfer:
+  - changed-files:
+      - any-glob-to-any-file:
+          - x/nft-transfer/**/*
+supply:
+  - changed-files:
+      - any-glob-to-any-file:
+          - x/supply/**/*
+adr:
+  - changed-files:
+      - any-glob-to-any-file:
+          - docs/architecture/**/*
+build:
+  - changed-files:
+      - any-glob-to-any-file:
+          - Makefile
+          - Dockerfile
+          - docker-compose.yml
+          - scripts/*
+ci:
+  - changed-files:
+      - any-glob-to-any-file:
+          - .github/**
+          - buf.work.yaml
+          - .golangci.yml

@@ -1,0 +1,182 @@
+// Cronos.com Chain Copyright 2018-present Cronos.com
+package testutil
+
+import (
+	"fmt"
+
+	"github.com/cometbft/cometbft/libs/cli"
+	dbm "github.com/cosmos/cosmos-db"
+	"github.com/crypto-org-chain/chain-main/v8/app"
+	apptestutil "github.com/crypto-org-chain/chain-main/v8/testutil"
+	nftcli "github.com/crypto-org-chain/chain-main/v8/x/nft/client/cli"
+
+	"cosmossdk.io/log/v2"
+
+	"github.com/cosmos/cosmos-sdk/baseapp"
+	"github.com/cosmos/cosmos-sdk/client"
+	"github.com/cosmos/cosmos-sdk/client/flags"
+	servertypes "github.com/cosmos/cosmos-sdk/server/types"
+	pruningtypes "github.com/cosmos/cosmos-sdk/store/v2/pruning/types"
+	"github.com/cosmos/cosmos-sdk/testutil"
+	clitestutil "github.com/cosmos/cosmos-sdk/testutil/cli"
+	"github.com/cosmos/cosmos-sdk/testutil/network"
+	simtestutil "github.com/cosmos/cosmos-sdk/testutil/sims"
+	moduletestutil "github.com/cosmos/cosmos-sdk/types/module/testutil"
+)
+
+func GetApp(val network.ValidatorI) servertypes.Application {
+	ctx := val.GetCtx()
+	appConfig := val.GetAppConfig()
+	return app.New(
+		ctx.Logger, dbm.NewMemDB(), true,
+		simtestutil.EmptyAppOptions{},
+		baseapp.SetPruning(pruningtypes.NewPruningOptionsFromString(appConfig.Pruning)),
+		baseapp.SetMinGasPrices(appConfig.MinGasPrices),
+		baseapp.SetChainID(apptestutil.ChainID),
+	)
+}
+
+func NewChainMainTestNetworkFixture() network.TestFixture {
+	chainApp := app.New(
+		log.NewNopLogger(), dbm.NewMemDB(), true,
+		simtestutil.EmptyAppOptions{},
+		baseapp.SetChainID(apptestutil.ChainID),
+	)
+	encCfg := chainApp.EncodingConfig()
+
+	return network.TestFixture{
+		AppConstructor: GetApp,
+		GenesisState:   chainApp.DefaultGenesis(),
+		EncodingConfig: moduletestutil.TestEncodingConfig{
+			InterfaceRegistry: encCfg.InterfaceRegistry,
+			Codec:             encCfg.Marshaler,
+			TxConfig:          encCfg.TxConfig,
+			Amino:             encCfg.Amino,
+		},
+	}
+}
+
+func IssueDenomExec(clientCtx client.Context, from, denom string, extraArgs ...string) (testutil.BufferWriter, error) {
+	args := []string{
+		denom,
+		fmt.Sprintf("--%s=%s", flags.FlagFrom, from),
+	}
+	args = append(args, extraArgs...)
+
+	return clitestutil.ExecTestCLICmd(clientCtx, nftcli.GetCmdIssueDenom(), args)
+}
+
+func BurnNFTExec(clientCtx client.Context, from, denomID, tokenID string, extraArgs ...string) (testutil.BufferWriter, error) {
+	args := []string{
+		denomID,
+		tokenID,
+		fmt.Sprintf("--%s=%s", flags.FlagFrom, from),
+	}
+	args = append(args, extraArgs...)
+
+	return clitestutil.ExecTestCLICmd(clientCtx, nftcli.GetCmdBurnNFT(), args)
+}
+
+func MintNFTExec(clientCtx client.Context, from, denomID, tokenID string, extraArgs ...string) (testutil.BufferWriter, error) {
+	args := []string{
+		denomID,
+		tokenID,
+		fmt.Sprintf("--%s=%s", flags.FlagFrom, from),
+	}
+	args = append(args, extraArgs...)
+
+	return clitestutil.ExecTestCLICmd(clientCtx, nftcli.GetCmdMintNFT(), args)
+}
+
+func EditNFTExec(clientCtx client.Context, from, denomID, tokenID string, extraArgs ...string) (testutil.BufferWriter, error) {
+	args := []string{
+		denomID,
+		tokenID,
+		fmt.Sprintf("--%s=%s", flags.FlagFrom, from),
+	}
+	args = append(args, extraArgs...)
+
+	return clitestutil.ExecTestCLICmd(clientCtx, nftcli.GetCmdEditNFT(), args)
+}
+
+func TransferNFTExec(clientCtx client.Context, from, recipient, denomID, tokenID string, extraArgs ...string) (testutil.BufferWriter, error) {
+	args := []string{
+		recipient,
+		denomID,
+		tokenID,
+		fmt.Sprintf("--%s=%s", flags.FlagFrom, from),
+	}
+	args = append(args, extraArgs...)
+
+	return clitestutil.ExecTestCLICmd(clientCtx, nftcli.GetCmdTransferNFT(), args)
+}
+
+func QueryDenomExec(clientCtx client.Context, denomID string, extraArgs ...string) (testutil.BufferWriter, error) {
+	args := []string{
+		denomID,
+		fmt.Sprintf("--%s=json", cli.OutputFlag),
+	}
+	args = append(args, extraArgs...)
+
+	return clitestutil.ExecTestCLICmd(clientCtx, nftcli.GetCmdQueryDenom(), args)
+}
+
+func QueryDenomByNameExec(clientCtx client.Context, denomName string, extraArgs ...string) (testutil.BufferWriter, error) {
+	args := []string{
+		denomName,
+		fmt.Sprintf("--%s=json", cli.OutputFlag),
+	}
+	args = append(args, extraArgs...)
+
+	return clitestutil.ExecTestCLICmd(clientCtx, nftcli.GetCmdQueryDenomByName(), args)
+}
+
+func QueryCollectionExec(clientCtx client.Context, denomID string, extraArgs ...string) (testutil.BufferWriter, error) {
+	args := []string{
+		denomID,
+		fmt.Sprintf("--%s=json", cli.OutputFlag),
+	}
+	args = append(args, extraArgs...)
+
+	return clitestutil.ExecTestCLICmd(clientCtx, nftcli.GetCmdQueryCollection(), args)
+}
+
+func QueryDenomsExec(clientCtx client.Context, extraArgs ...string) (testutil.BufferWriter, error) {
+	args := []string{
+		fmt.Sprintf("--%s=json", cli.OutputFlag),
+	}
+	args = append(args, extraArgs...)
+
+	return clitestutil.ExecTestCLICmd(clientCtx, nftcli.GetCmdQueryDenoms(), args)
+}
+
+func QuerySupplyExec(clientCtx client.Context, denom string, extraArgs ...string) (testutil.BufferWriter, error) {
+	args := []string{
+		denom,
+		fmt.Sprintf("--%s=json", cli.OutputFlag),
+	}
+	args = append(args, extraArgs...)
+
+	return clitestutil.ExecTestCLICmd(clientCtx, nftcli.GetCmdQuerySupply(), args)
+}
+
+func QueryOwnerExec(clientCtx client.Context, address string, extraArgs ...string) (testutil.BufferWriter, error) {
+	args := []string{
+		address,
+		fmt.Sprintf("--%s=json", cli.OutputFlag),
+	}
+	args = append(args, extraArgs...)
+
+	return clitestutil.ExecTestCLICmd(clientCtx, nftcli.GetCmdQueryOwner(), args)
+}
+
+func QueryNFTExec(clientCtx client.Context, denomID, tokenID string, extraArgs ...string) (testutil.BufferWriter, error) {
+	args := []string{
+		denomID,
+		tokenID,
+		fmt.Sprintf("--%s=json", cli.OutputFlag),
+	}
+	args = append(args, extraArgs...)
+
+	return clitestutil.ExecTestCLICmd(clientCtx, nftcli.GetCmdQueryNFT(), args)
+}

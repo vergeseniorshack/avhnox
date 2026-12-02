@@ -1,0 +1,74 @@
+{
+    "cosmos-sdk": {
+        "branch": "v0.50.13",
+        "description": ":chains: A Framework for Building High Value Public Blockchains :sparkles:",
+        "homepage": "https://cosmos.network/",
+        "owner": "cosmos",
+        "repo": "cosmos-sdk",
+        "rev": "7b9d2ff98d02bd5a7edd3b153dd577819cc1d777",
+        "sha256": "18wjcpww35bq21ywxnpjgirv3sqip4bwrlk50bw3lx5rz99aih4n",
+        "type": "tarball",
+        "url": "https://github.com/cosmos/cosmos-sdk/archive/7b9d2ff98d02bd5a7edd3b153dd577819cc1d777.tar.gz",
+        "url_template": "https://github.com/<owner>/<repo>/archive/<rev>.tar.gz"
+    },
+    "flake-compat": {
+        "branch": "master",
+        "description": null,
+        "homepage": null,
+        "owner": "edolstra",
+        "repo": "flake-compat",
+        "rev": "b4a34015c698c7793d592d66adbab377907a2be8",
+        "sha256": "1qc703yg0babixi6wshn5wm2kgl5y1drcswgszh4xxzbrwkk9sv7",
+        "type": "tarball",
+        "url": "https://github.com/edolstra/flake-compat/archive/b4a34015c698c7793d592d66adbab377907a2be8.tar.gz",
+        "url_template": "https://github.com/<owner>/<repo>/archive/<rev>.tar.gz"
+    },
+    "gomod2nix": {
+        "branch": "master",
+        "description": "Convert applications using Go modules to Nix expressions",
+        "homepage": null,
+        "owner": "nix-community",
+        "repo": "gomod2nix",
+        "rev": "5d387097aa716f35dd99d848dc26d8d5b62a104c",
+        "sha256": "1mdwyjz43nnh7gfq4rc54kql6fy65hw17w0p4gwklnfqciwrkax2",
+        "type": "tarball",
+        "url": "https://github.com/nix-community/gomod2nix/archive/5d387097aa716f35dd99d848dc26d8d5b62a104c.tar.gz",
+        "url_template": "https://github.com/<owner>/<repo>/archive/<rev>.tar.gz"
+    },
+    "hermes": {
+        "branch": "v1.10.3",
+        "description": "IBC modules and relayer - Formal specifications and Rust implementation",
+        "homepage": "",
+        "owner": "informalsystems",
+        "repo": "hermes",
+        "rev": "e26d356abe23be2d401d1ba3d6ebb2768f77ebd5",
+        "sha256": "1jzhlgx2jj1pfs6v7bvcijwrhmlgvm15mxc4mmidnnm123nww7yb",
+        "type": "tarball",
+        "url": "https://github.com/informalsystems/hermes/archive/e26d356abe23be2d401d1ba3d6ebb2768f77ebd5.tar.gz",
+        "url_template": "https://github.com/<owner>/<repo>/archive/<rev>.tar.gz"
+    },
+    "nixpkgs": {
+        "branch": "release-25.11",
+        "description": "Nix Packages collection",
+        "homepage": "",
+        "owner": "NixOS",
+        "repo": "nixpkgs",
+        "rev": "d7fed073bedb1782de1f26683422ccd5b0207cd9",
+        "sha256": "02c8sv49rb0d8vpwpa2jrrpqcg7gzynczqd4jv91fby8sqjdzl0z",
+        "type": "tarball",
+        "url": "https://github.com/NixOS/nixpkgs/archive/d7fed073bedb1782de1f26683422ccd5b0207cd9.tar.gz",
+        "url_template": "https://github.com/<owner>/<repo>/archive/<rev>.tar.gz"
+    },
+    "poetry2nix": {
+        "branch": "master",
+        "description": "Convert poetry projects to nix automagically [maintainer=@adisbladis] ",
+        "homepage": "",
+        "owner": "crypto-org-chain",
+        "repo": "poetry2nix",
+        "rev": "554a921d5cb1659880e42c0dccf322fe4b668e93",
+        "sha256": "0a40q4ib977d3cxk4lfffmv14i54dl83np630casgz7z1qd4kaij",
+        "type": "tarball",
+        "url": "https://github.com/crypto-org-chain/poetry2nix/archive/554a921d5cb1659880e42c0dccf322fe4b668e93.tar.gz",
+        "url_template": "https://github.com/<owner>/<repo>/archive/<rev>.tar.gz"
+    }
+}
